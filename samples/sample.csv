@@ -1,0 +1,25 @@
+Conversation ID,Title,Created At,Updated At,Closed At,State,Assignee,Team,Customer Email,Customer Name,Tags,Channel,Priority,Fin AI Agent Involved,Fin Resolution,Fin Source,Fin Feedback,CSAT Rating,Reopened Count,Message Count,First Response Time Minutes,Resolution Time Minutes
+conv_3001,Password reset help,2026-12-14,2026-12-14,2026-12-14,closed,Sarah Khan,Support,alice@acme.example.com,Alice Anderson,account;password,chat,false,true,Confirmed resolution,Help Center: Reset password,positive,5,0,4,5,30
+conv_3002,Fin resolved but rated 1,2026-12-14,2026-12-15,2026-12-15,closed,Sarah Khan,Support,bob@beta.example.com,Bob Brown,billing,chat,false,true,Assumed resolution,Help Center: Billing cycles,,1,0,3,3,45
+conv_3003,Fin resolved then reopened,2026-12-10,2026-12-14,2026-12-14,closed,Omar Ali,Support,carol@gamma.example.com,Carol Clark,export,chat,false,true,Confirmed resolution,Help Center: Exports,positive,4,2,9,6,2000
+conv_3004,Fin routed nobody picked up,2026-12-10,2026-12-15,,open,,,dave@delta.example.com,Dave Doe,refund,chat,false,true,Routed to support,,,,0,5,,
+conv_3001,Duplicate export row,2026-12-12,2026-12-13,2026-12-13,closed,Omar Ali,Support,erin@epsilon.example.com,Erin Evans,account,email,false,false,,,,4,0,5,20,700
+,Missing id row,2026-12-12,2026-12-12,2026-12-12,closed,Sarah Khan,Support,frank@zeta.example.com,Frank Fox,plans,chat,false,false,,,,5,0,3,10,120
+conv_3007,Closed before created,2026-12-10,2026-12-10,2026-12-09,closed,Omar Ali,Support,grace@eta.example.com,Grace Green,bug,email,false,false,,,,4,0,6,30,400
+conv_3008,Outcome without involvement,2026-12-14,2026-12-14,2026-12-14,closed,Sarah Khan,Support,heidi@theta.example.com,Heidi Hill,sso,chat,false,false,Confirmed resolution,Help Center: SSO,positive,5,0,3,4,25
+conv_3009,CSAT out of range,2026-12-13,2026-12-13,2026-12-13,closed,Omar Ali,Billing,ivan@iota.example.com,Ivan Ilyin,billing,email,false,false,,,,7,0,5,35,500
+conv_3010,Stale open conversation,2026-11-20,2026-11-25,,open,Sarah Khan,Support,judy@kappa.example.com,Judy Jones,account,chat,false,false,,,,,0,4,30,
+conv_3011,Priority aging,2026-12-01,2026-12-15,,open,Omar Ali,Support,karl@lambda.example.com,Karl King,checkout,chat,true,false,,,,,0,8,12,
+conv_3012,Fin resolved not helpful,2026-12-15,2026-12-15,2026-12-15,closed,Sarah Khan,Support,laura@mu.example.com,Laura Lane,plans,chat,false,true,Assumed resolution,,negative,,0,3,4,40
+conv_3013,Rated while open,2026-12-15,2026-12-16,,open,Omar Ali,Support,mike@nu.example.com,Mike Moore,export,email,false,false,,,,2,0,5,20,
+conv_3014,Unknown state,2026-12-14,2026-12-15,,waiting,Sarah Khan,Support,nina@xi.example.com,Nina North,account,chat,false,false,,,,,0,3,15,
+conv_3015,Missing state,2026-12-13,2026-12-14,2026-12-14,,Omar Ali,Support,olaf@omicron.example.com,Olaf Olsen,billing,email,false,false,,,,4,0,5,25,300
+conv_3016,Bad email no tags,2026-12-14,2026-12-14,2026-12-14,closed,Sarah Khan,Support,not-an-email,Paul Park,,chat,false,false,,,,4,0,4,15,240
+conv_3017,No customer email,2026-12-15,2026-12-16,,open,Omar Ali,Support,,Quinn Queen,sso,chat,false,false,,,,,0,3,12,
+conv_3018,Slow first reply,2026-12-10,2026-12-11,2026-12-11,closed,Sarah Khan,Support,rosa@rho.example.com,Rosa Reed,account,email,false,false,,,,4,0,6,900,1500
+conv_3019,Reopened count as word,2026-12-12,2026-12-13,2026-12-13,closed,Omar Ali,Support,sam@sigma.example.com,Sam Stone,bug,email,false,false,,,,3,two,7,20,800
+conv_3020,Updated before created,2026-12-10,2026-12-09,2026-12-11,closed,Sarah Khan,Support,tina@tau.example.com,Tina Turner,account,chat,false,false,,,,5,0,4,10,600
+conv_3021,Fin involved no outcome,2026-12-14,2026-12-14,2026-12-14,closed,Omar Ali,Support,uma@upsilon.example.com,Uma Underwood,plans,chat,false,true,,,,4,0,5,6,180
+conv_3022,Open with closed date,2026-12-12,2026-12-16,2026-12-14,open,Sarah Khan,Support,victor@phi.example.com,Victor Vale,export,chat,false,false,,,,,0,6,18,900
+conv_3023,Closed no closed date,2026-12-12,2026-12-13,,closed,Omar Ali,Support,wendy@chi.example.com,Wendy West,billing,email,false,false,,,,4,0,5,,
+conv_3024,Zero messages odd outcome,2026-12-15,2026-12-15,2026-12-15,closed,Sarah Khan,Support,xander@psi.example.com,Xander Xu,account,chat,false,true,maybe,Help Center: Account,,,0,0,5,30

@@ -1,0 +1,9 @@
+Conversation ID,Title,Created At,Updated At,Closed At,State,Assignee,Team,Customer Email,Customer Name,Tags,Channel,Priority,Fin AI Agent Involved,Fin Resolution,Fin Source,Fin Feedback,CSAT Rating,Reopened Count,Message Count,First Response Time Minutes,Resolution Time Minutes
+conv_1001,Password reset help,2026-12-14,2026-12-14,2026-12-14,closed,Sarah Khan,Support,alice@acme.example.com,Alice Anderson,account;password,chat,false,true,Confirmed resolution,Help Center: Reset password,positive,5,0,4,5,30
+conv_1002,Billing cycle question,2026-12-15,2026-12-15,2026-12-15,closed,Sarah Khan,Support,bob@beta.example.com,Bob Brown,billing,chat,false,true,Assumed resolution,Help Center: Billing cycles,,,0,3,3,45
+conv_1003,Refund request,2026-12-13,2026-12-14,2026-12-14,closed,Omar Ali,Billing,carol@gamma.example.com,Carol Clark,billing;refund,email,false,true,Routed to support,,,4,0,8,45,600
+conv_1004,Export failing,2026-12-12,2026-12-13,2026-12-13,closed,Omar Ali,Support,dave@delta.example.com,Dave Doe,export;bug,email,false,false,,,,5,0,6,20,900
+conv_1005,SSO setup,2026-12-15,2026-12-16,,open,Sarah Khan,Support,erin@epsilon.example.com,Erin Evans,sso;setup,chat,false,false,,,,,0,5,15,
+conv_1006,Waiting on vendor,2026-12-10,2026-12-11,,snoozed,Omar Ali,Support,frank@zeta.example.com,Frank Fox,vendor,email,false,false,,,,,0,4,30,
+conv_1007,Plan limits,2026-12-15,2026-12-15,2026-12-15,closed,Sarah Khan,Support,grace@eta.example.com,Grace Green,plans,chat,false,true,Confirmed resolution,Help Center: Plan limits,positive,4,0,3,4,20
+conv_1008,Checkout down,2026-12-15,2026-12-16,,open,Omar Ali,Support,heidi@theta.example.com,Heidi Hill,checkout;urgent,chat,true,false,,,,,0,7,10,

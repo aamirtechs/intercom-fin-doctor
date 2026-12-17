@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "intercom-fin-doctor"
+version = "1.0.0"
+description = "Offline auditor for an Intercom conversations CSV export, focused on Fin: resolutions the customer rated badly, reopened or marked not helpful, dropped Fin escalations, resolutions with no source, stale and unassigned open work, CSAT contradictions, duplicates and bad dates"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+
+[project.scripts]
+intercom-fin-doctor = "intercom_fin_doctor:main_entry"
+
+[tool.setuptools]
+py-modules = ["intercom_fin_doctor"]

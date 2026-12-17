@@ -1,0 +1,9 @@
+Conversation ID,Title,Created At,Updated At,Closed At,State,Assignee,Team,Customer Email,Customer Name,Tags,Channel,Priority,Fin AI Agent Involved,Fin Resolution,Fin Source,Fin Feedback,CSAT Rating,Reopened Count,Message Count,First Response Time Minutes,Resolution Time Minutes
+conv_2001,Old unassigned question,2026-12-01,2026-12-02,,open,,,alice@acme.example.com,Alice Anderson,account,chat,false,false,,,,,0,2,30,
+conv_2002,Fin answer reopened,2026-12-14,2026-12-15,2026-12-15,closed,Sarah Khan,Support,bob@beta.example.com,Bob Brown,billing,chat,false,true,Assumed resolution,Help Center: Billing cycles,,,1,6,4,300
+conv_2003,Fin answer no source,2026-12-15,2026-12-15,2026-12-15,closed,Sarah Khan,Support,carol@gamma.example.com,Carol Clark,plans,chat,false,true,Confirmed resolution,,positive,5,0,3,5,25
+conv_2004,Rated before resolution,2026-12-15,2026-12-16,,open,Omar Ali,Support,dave@delta.example.com,Dave Doe,export,email,false,false,,,,3,0,5,20,
+conv_2005,Slow first reply,2026-12-10,2026-12-11,2026-12-11,closed,Omar Ali,Support,erin@epsilon.example.com,Erin Evans,,email,false,false,,,,4,0,6,600,1200
+conv_2006,Bad customer email,2026-12-14,2026-12-14,2026-12-14,closed,Sarah Khan,Support,not-an-email,Frank Fox,account,chat,false,false,,,,4,0,4,15,240
+conv_2007,Reopened three times,2026-12-08,2026-12-14,2026-12-14,closed,Omar Ali,Support,grace@eta.example.com,Grace Green,bug,email,false,false,,,,3,3,14,25,3000
+conv_2008,No customer email,2026-12-15,2026-12-16,,open,Sarah Khan,Support,,Heidi Hill,sso,chat,false,false,,,,,0,3,12,

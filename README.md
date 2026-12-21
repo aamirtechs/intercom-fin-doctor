@@ -110,6 +110,7 @@ python3 intercom_fin_doctor.py export.csv --json
 | `--escalation-days DAYS` | `3` | Days open before a Fin-routed or priority conversation counts as aging; exactly this many counts |
 | `--first-response-sla-minutes MINUTES` | `240` | First response target; slower than this warns, exactly this is fine |
 | `--low-csat-threshold RATING` | `2` | Ratings at or below this count as low CSAT, 1 to 5 |
+| `--assumed-share-threshold PERCENT` | off | Warn when at least this share of Fin resolutions are assumed (whole percent from 0 to 100, minimum 10 resolutions) |
 | `--as-of YYYY-MM-DD` | newest date in file | Judge aging as of this date |
 | `--review-out FILE` | none | Write human review candidates (conversation id, row, reasons) to this CSV; nothing is sent anywhere. `--follow-up-out` is accepted as an alias |
 | `--verbose` | off | Show every finding, not just examples |
@@ -242,6 +243,13 @@ Errors:
 
 Warnings:
 
+* `assumed-share-high`: one warning for the whole file when
+  the share of assumed resolutions reaches the threshold.
+  For example, with 9 assumed and 1 confirmed resolution,
+  `--assumed-share-threshold 80` warns, as does 90, but 95
+  does not. The check counts all Fin resolutions, including
+  plain resolved outcomes and flags. It stays off unless
+  requested and never warns below 10 Fin resolutions.
 * `fin_resolved_reopened`: Fin counts it resolved but the
   conversation was reopened, so the answer did not hold.
 * `fin_resolved_negative_feedback`: Fin counts it resolved
@@ -387,7 +395,7 @@ time, not a grade.
 python3 -m unittest discover -s tests
 ```
 
-141 tests, zero dependencies. Samples live in `samples/`
+146 tests, zero dependencies. Samples live in `samples/`
 and are covered by the test suite, so the numbers in this
 README cannot drift silently.
 

@@ -837,6 +837,64 @@ class TestSummary(unittest.TestCase):
         self.assertEqual(len(candidates[1]["codes"]), 2)
 
 
+class TestAssumedShare(unittest.TestCase):
+    def assumed_rows(self, count):
+        return [fin_row(**{"Conversation ID": "assumed_%d" % i,
+                           "Fin Resolution": "Assumed resolution"})
+                for i in range(count)]
+
+    def test_threshold_is_opt_in_and_inclusive(self):
+        path = write_csv(self.assumed_rows(9) + [fin_row()])
+        self.addCleanup(os.unlink, path)
+        args = [path, "--json", "--strict"]
+        code, out, _ = run_main(args)
+        self.assertEqual(code, 0)
+        self.assertEqual(json.loads(out)["findings"], [])
+        for threshold in ("80", "90"):
+            with self.subTest(threshold=threshold):
+                code, out, _ = run_main(
+                    args + ["--assumed-share-threshold", threshold])
+                self.assertEqual(code, 1)
+                findings = json.loads(out)["findings"]
+                self.assertEqual(len(findings), 1)
+                self.assertEqual(findings[0]["code"], "assumed-share-high")
+                self.assertEqual(findings[0]["severity"], "warning")
+                self.assertFalse(findings[0]["row"])
+        code, out, _ = run_main(args + ["--assumed-share-threshold", "95"])
+        self.assertEqual(code, 0)
+        self.assertEqual(json.loads(out)["findings"], [])
+
+    def test_minimum_counts_resolutions_not_conversations(self):
+        rows = self.assumed_rows(9) + [base_row()]
+        _, findings, _ = audit_rows(rows, assumed_share_threshold=80)
+        self.assertNotIn("assumed-share-high", codes(findings))
+
+    def test_resolved_flag_counts_toward_the_minimum(self):
+        rows = self.assumed_rows(9) + [fin_row(**{
+            "Fin Resolution": "", "Fin Resolved": "true"})]
+        _, findings, _ = audit_rows(rows, header=HEADER + ["Fin Resolved"],
+                                    assumed_share_threshold=90)
+        self.assertIn("assumed-share-high", codes(findings))
+
+    def test_threshold_endpoints(self):
+        path = write_csv(self.assumed_rows(10))
+        self.addCleanup(os.unlink, path)
+        for threshold in ("0", "100"):
+            with self.subTest(threshold=threshold):
+                code, out, _ = run_main(
+                    [path, "--assumed-share-threshold", threshold])
+                self.assertEqual(code, 0)
+                self.assertIn("assumed-share-high", out)
+
+    def test_invalid_threshold_rejected(self):
+        for value in ("-1", "101", "bad"):
+            with self.subTest(value=value):
+                with self.assertRaises(SystemExit) as exc:
+                    run_main([os.path.join(SAMPLES, "clean.csv"),
+                              "--assumed-share-threshold", value])
+                self.assertEqual(exc.exception.code, 2)
+
+
 class TestHeaders(unittest.TestCase):
     def test_snake_case_headers(self):
         header = ["conversation_id", "created_at", "state",

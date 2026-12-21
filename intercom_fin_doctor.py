@@ -1050,6 +1050,19 @@ def audit(rows, opts=None):
                     "close. Time to close reporting will "
                     "count it twice if left.")
 
+    threshold = opts.get("assumed_share_threshold")
+    if threshold is not None:
+        resolved = sum(r["_fin_resolved_effective"] for r in rows)
+        assumed = sum(r["_fin_resolution"] == "assumed" for r in rows)
+        if resolved >= 10 and 100 * assumed >= threshold * resolved:
+            add("warning", "assumed-share-high", None, "",
+                "%d of %d Fin resolutions were assumed "
+                "(%s percent, threshold %d percent)"
+                % (assumed, resolved, _percent(assumed, resolved),
+                   threshold),
+                "Compare the confirmed-only rate before treating "
+                "customer silence as a successful resolution.")
+
     return findings
 
 
@@ -1316,10 +1329,9 @@ def render_text(summary, findings, opts):
             shown = group if opts["verbose"] \
                 else group[:opts["max_examples"]]
             for f in shown:
-                where = "row %d" % f.row if f.row else "file"
-                lines.append("  %s %s: %s"
-                             % (where, f.conversation,
-                                f.message))
+                where = ("row %d %s" % (f.row, f.conversation)
+                         if f.row else "file")
+                lines.append("  %s: %s" % (where, f.message))
                 lines.append("    fix: %s" % f.fix)
             if len(group) > len(shown):
                 lines.append("  ... and %d more (use --verbose)"
@@ -1428,6 +1440,18 @@ def csat_threshold(text):
     return value
 
 
+def percent_threshold(text):
+    try:
+        value = int(text)
+    except ValueError:
+        raise argparse.ArgumentTypeError(
+            "%r is not a whole number" % text)
+    if not 0 <= value <= 100:
+        raise argparse.ArgumentTypeError(
+            "must be between 0 and 100, got %d" % value)
+    return value
+
+
 def as_of_date(text):
     parsed = parse_date(text)
     if parsed is None:
@@ -1481,6 +1505,11 @@ def build_parser():
                    default=2, metavar="RATING",
                    help="ratings at or below this count as "
                         "low CSAT (default 2)")
+    p.add_argument("--assumed-share-threshold", type=percent_threshold,
+                   metavar="PERCENT",
+                   help="warn when at least this percentage of "
+                        "Fin resolutions are assumed (0 to 100, "
+                        "minimum 10 resolutions, default off)")
     p.add_argument("--as-of", type=as_of_date, default=None,
                    metavar="YYYY-MM-DD",
                    help="judge aging as of this date "
@@ -1517,6 +1546,7 @@ def main(argv=None):
         "first_response_sla_minutes":
             args.first_response_sla_minutes,
         "low_csat_threshold": args.low_csat_threshold,
+        "assumed_share_threshold": args.assumed_share_threshold,
         "as_of": args.as_of,
         "first_response_unit": unit_hint_for(
             header_for.get("first_response_time")),

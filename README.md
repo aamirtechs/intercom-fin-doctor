@@ -172,6 +172,18 @@ By channel:
   chat: 16
   email: 8
 
+By tag:
+  account: 7 conversations, 2 Fin involved, 1 Fin resolved, 0 low CSAT, 0 reopened
+  billing: 4 conversations, 1 Fin involved, 1 Fin resolved, 1 low CSAT, 0 reopened
+  export: 3 conversations, 1 Fin involved, 1 Fin resolved, 0 low CSAT, 1 reopened
+  plans: 3 conversations, 2 Fin involved, 1 Fin resolved, 0 low CSAT, 0 reopened
+  bug: 2 conversations, 0 Fin involved, 0 Fin resolved, 0 low CSAT, 0 reopened
+  sso: 2 conversations, 1 Fin involved, 1 Fin resolved, 0 low CSAT, 0 reopened
+  password: 1 conversation, 1 Fin involved, 1 Fin resolved, 0 low CSAT, 0 reopened
+  refund: 1 conversation, 1 Fin involved, 0 Fin resolved, 0 low CSAT, 0 reopened
+  checkout: 1 conversation, 0 Fin involved, 0 Fin resolved, 0 low CSAT, 0 reopened
+  (untagged): 1 conversation, 0 Fin involved, 0 Fin resolved, 0 low CSAT, 0 reopened
+
 Top fixes:
   escalated_aging x2
   fin_resolved_low_csat x1
@@ -305,6 +317,13 @@ counts, first response average and median, resolution
 average, review candidates, any skipped columns, and
 by-state, by-Fin-resolution, by-team, top-assignee and
 by-channel breakdowns.
+
+With a tags column, the text report adds **By tag** and JSON
+adds `summary.by_tag`. A row tagged `account;password` counts
+once under each tag, so tag totals can exceed the number of
+conversations. Blank tags go under `(untagged)`. Low CSAT and
+reopened counts here cover Fin resolutions only. A conversation
+reopened twice still counts once per tag.
 
 ## Rates, defined
 

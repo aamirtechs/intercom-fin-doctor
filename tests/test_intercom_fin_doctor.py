@@ -821,6 +821,55 @@ class TestSummary(unittest.TestCase):
                          {"chat": 1, "email": 1})
         self.assertEqual(summary["top_assignees"]["Omar Ali"], 1)
 
+    def test_fin_outcomes_by_tag(self):
+        path = write_csv([
+            fin_row(**{"Tags": "billing; login; billing",
+                       "CSAT Rating": "2", "Reopened Count": "3"}),
+            fin_row(**{"Conversation ID": "conv_2", "Tags": "billing",
+                       "Fin Resolution": "Routed to support"}),
+            base_row(**{"Conversation ID": "conv_3", "Tags": "login",
+                        "CSAT Rating": "1", "Reopened Count": "1"}),
+            fin_row(**{"Conversation ID": "conv_4", "Tags": " ",
+                       "Fin Resolution": "Assumed resolution"}),
+        ])
+        self.addCleanup(os.unlink, path)
+        _, out, _ = run_main([path, "--json"])
+        summary = json.loads(out)["summary"]
+        self.assertEqual(summary["conversations"], 4)
+        self.assertEqual(summary["by_tag"], {
+            "billing": {"conversations": 2, "fin_involved": 2,
+                        "fin_resolved": 1, "fin_resolved_low_csat": 1,
+                        "fin_resolved_reopened": 1},
+            "login": {"conversations": 2, "fin_involved": 1,
+                      "fin_resolved": 1, "fin_resolved_low_csat": 1,
+                      "fin_resolved_reopened": 1},
+            "(untagged)": {"conversations": 1, "fin_involved": 1,
+                           "fin_resolved": 1, "fin_resolved_low_csat": 0,
+                           "fin_resolved_reopened": 0},
+        })
+        _, text, _ = run_main([path])
+        self.assertIn("By tag:", text)
+        self.assertIn("billing: 2 conversations, 2 Fin involved, "
+                      "1 Fin resolved, 1 low CSAT, 1 reopened", text)
+        self.assertIn("(untagged):", text)
+
+    def test_tag_counts_follow_low_csat_threshold(self):
+        rows, findings, opts = audit_rows([
+            fin_row(**{"Tags": "billing", "CSAT Rating": "3"}),
+        ], low_csat_threshold=3)
+        summary = doc.summarize(rows, findings, opts)
+        self.assertEqual(
+            summary["by_tag"]["billing"]["fin_resolved_low_csat"], 1)
+
+    def test_no_tag_breakdown_without_column(self):
+        path = write_csv([fin_row()], header=[h for h in HEADER
+                                               if h != "Tags"])
+        self.addCleanup(os.unlink, path)
+        _, out, _ = run_main([path, "--json"])
+        self.assertNotIn("by_tag", json.loads(out)["summary"])
+        _, text, _ = run_main([path])
+        self.assertNotIn("By tag:", text)
+
     def test_review_candidates_dedupe_and_sort(self):
         rows, findings, opts = audit_rows([
             fin_row(**{"Conversation ID": "conv_b",

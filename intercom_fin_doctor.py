@@ -1083,6 +1083,29 @@ def _percent(part, whole):
     return format(100.0 * part / whole, ".1f")
 
 
+def _by_tag(rows, findings):
+    # Reuse the audit's rating threshold and count a conversation
+    # reopened several times just once under each of its tags.
+    low = {f.row for f in findings if f.code == "fin_resolved_low_csat"}
+    reopened = {f.row for f in findings if f.code == "fin_resolved_reopened"}
+    groups = {}
+    for r in rows:
+        parts = (r.get("tags") or "").split(";")
+        tags = dict.fromkeys(t.strip() for t in parts if t.strip())
+        for tag in tags or ["(untagged)"]:
+            counts = groups.setdefault(tag, {
+                "conversations": 0, "fin_involved": 0, "fin_resolved": 0,
+                "fin_resolved_low_csat": 0, "fin_resolved_reopened": 0,
+            })
+            counts["conversations"] += 1
+            counts["fin_involved"] += r["_fin_involved_effective"]
+            counts["fin_resolved"] += r["_fin_resolved_effective"]
+            counts["fin_resolved_low_csat"] += r["_row"] in low
+            counts["fin_resolved_reopened"] += r["_row"] in reopened
+    return dict(sorted(groups.items(),
+                       key=lambda item: -item[1]["conversations"]))
+
+
 def summarize(rows, findings, opts=None):
     opts = dict(opts or {})
     errors = [f for f in findings if f.severity == "error"]
@@ -1153,7 +1176,7 @@ def summarize(rows, findings, opts=None):
     skipped = [f for f in SKIPPABLE_FIELDS
                if not opts.get("has_" + f + "_column", True)]
     candidates = review_candidates(rows, findings)
-    return {
+    summary = {
         "conversations": len(rows),
         "errors": len(errors), "warnings": len(warnings),
         "health_score": health,
@@ -1208,6 +1231,9 @@ def summarize(rows, findings, opts=None):
         "by_channel": dict(channels.most_common()),
         "findings_by_code": dict(by_code.most_common()),
     }
+    if opts.get("has_tags_column", True):
+        summary["by_tag"] = _by_tag(rows, findings)
+    return summary
 
 
 def render_text(summary, findings, opts):
@@ -1296,6 +1322,18 @@ def render_text(summary, findings, opts):
             lines.append("%s:" % title)
             for name, count in summary[key].items():
                 lines.append("  %s: %d" % (name, count))
+    if summary.get("by_tag"):
+        lines.append("")
+        lines.append("By tag:")
+        for name, counts in summary["by_tag"].items():
+            total = counts["conversations"]
+            lines.append(
+                "  %s: %d conversation%s, %d Fin involved, "
+                "%d Fin resolved, %d low CSAT, %d reopened"
+                % (name, total, "" if total == 1 else "s",
+                   counts["fin_involved"], counts["fin_resolved"],
+                   counts["fin_resolved_low_csat"],
+                   counts["fin_resolved_reopened"]))
     if findings:
         lines.append("")
         lines.append("Top fixes:")
